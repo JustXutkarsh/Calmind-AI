@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base responsive styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Light theme (default) */
+:root {
+  --bg-gradient-start: #CFE9F7;
+  --bg-gradient-end: #F3DFF5;
+  --sidebar-bg: rgba(255, 255, 255, 0.9);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --text-primary: #333333;
+  --text-secondary: #6B6B6B;
+  --accent-color: #BDA0F3;
+  --border-color: rgba(255, 255, 255, 0.3);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --hover-bg: rgba(255, 255, 255, 0.6);
+}
+
+/* Dark theme */
+html.dark {
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-end: #16213e;
+  --sidebar-bg: rgba(30, 30, 50, 0.9);
+  --card-bg: rgba(40, 40, 60, 0.8);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --accent-color: #BDA0F3;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --input-bg: rgba(40, 40, 60, 0.9);
+  --hover-bg: rgba(60, 60, 80, 0.6);
+}
+
+/* Global background gradient */
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+/* Glassmorphism effect */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.glass-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border-color);
+}
+
+/* Emotion button colors */
+.emotion-anxious { background-color: #D4DAF5; color: #4A5568; }
+.emotion-overwhelmed { background-color: #F8C9C2; color: #4A5568; }
+.emotion-lonely { background-color: #D7DFF1; color: #4A5568; }
+.emotion-stressed { background-color: #C7EDE6; color: #4A5568; }
+.emotion-motivation { background-color: #C7EDE6; color: #4A5568; }
+.emotion-breakup { background-color: #F8C9C2; color: #4A5568; }
+.emotion-depressed { background-color: #FEE5A0; color: #4A5568; }
+.emotion-angry { background-color: #F8C9C2; color: #4A5568; }
+
+/* Dark theme emotion buttons */
+html.dark .emotion-anxious { background-color: rgba(212, 218, 245, 0.3); color: #D4DAF5; }
+html.dark .emotion-overwhelmed { background-color: rgba(248, 201, 194, 0.3); color: #F8C9C2; }
+html.dark .emotion-lonely { background-color: rgba(215, 223, 241, 0.3); color: #D7DFF1; }
+html.dark .emotion-stressed { background-color: rgba(199, 237, 230, 0.3); color: #C7EDE6; }
+html.dark .emotion-motivation { background-color: rgba(199, 237, 230, 0.3); color: #C7EDE6; }
+html.dark .emotion-breakup { background-color: rgba(248, 201, 194, 0.3); color: #F8C9C2; }
+html.dark .emotion-depressed { background-color: rgba(254, 229, 160, 0.3); color: #FEE5A0; }
+html.dark .emotion-angry { background-color: rgba(248, 201, 194, 0.3); color: #F8C9C2; }
+
+/* Typography */
+.text-title { font-size: 24px; font-weight: 600; }
+.text-menu { font-size: 16px; font-weight: 500; }
+.text-chat { font-size: 16px; font-weight: 400; }
+.text-small { font-size: 14px; font-weight: 400; }
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9f7aea;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .glass-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .emotion-carousel {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .emotion-carousel::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hover effects */
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 8px 32px rgba(189, 160, 243, 0.3);
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Animation keyframes */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Voice recording styles */
+.recording-indicator {
+  background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+  animation: pulse-soft 1s ease-in-out infinite;
+}
+
+/* Chat bubble styles */
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--accent-color), #9f7aea);
+  color: white;
+}
+
+.chat-bubble-ai {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+}
+
+/* Input field styles */
+.input-field {
+  background: var(--input-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.input-field::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-color), #9f7aea);
+  color: white;
+  border: none;
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive design helpers */
+.container-responsive {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding: 0 2rem;
+  }
+}
